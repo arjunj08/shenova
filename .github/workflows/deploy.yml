@@ -1,0 +1,71 @@
+name: SHENova ONE CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  # 1. Frontend Test & Build Check
+  frontend-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: './shenova-one/frontend/package-lock.json'
+          
+      - name: Install dependencies
+        run: |
+          cd shenova-one/frontend
+          npm ci
+          
+      - name: Lint and build checks
+        run: |
+          cd shenova-one/frontend
+          npm run build
+
+  # 2. Spring Boot Backend Test & Build Check
+  backend-spring-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+          
+      - name: Compile and Test Spring Boot
+        run: |
+          cd shenova-one/backend-spring
+          mvn clean test package
+
+  # 3. Python FastAPI AI Service Test
+  backend-ai-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+          
+      - name: Install Python dependencies
+        run: |
+          cd shenova-one/backend-ai
+          pip install -r requirements.txt
+          
+      - name: Run Pytest
+        run: |
+          cd shenova-one/backend-ai
+          pytest

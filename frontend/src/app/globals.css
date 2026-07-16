@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 260 20% 98%;
+    --foreground: 260 50% 5%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 260 50% 5%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 50% 5%;
+    
+    --primary: 270 90% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 290 80% 95%;
+    --secondary-foreground: 290 90% 30%;
+    
+    --muted: 260 10% 90%;
+    --muted-foreground: 260 10% 35%;
+    
+    --accent: 320 90% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 260 20% 88%;
+    --input: 260 20% 88%;
+    --ring: 270 90% 55%;
+    
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 260 40% 4%;
+    --foreground: 260 10% 96%;
+    
+    --card: 260 30% 6%;
+    --card-foreground: 260 10% 96%;
+    
+    --popover: 260 30% 6%;
+    --popover-foreground: 260 10% 96%;
+    
+    --primary: 270 90% 60%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 260 30% 12%;
+    --secondary-foreground: 270 90% 80%;
+    
+    --muted: 260 20% 15%;
+    --muted-foreground: 260 10% 70%;
+    
+    --accent: 320 90% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 260 20% 15%;
+    --input: 260 20% 15%;
+    --ring: 270 90% 60%;
+  }
+}
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 3s infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-orbit: orbit 40s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; filter: blur(40px); }
+  50% { opacity: 0.8; filter: blur(60px); }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 39, 176, 0.2);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 39, 176, 0.4);
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  overflow-x: hidden;
+}
+
+/* 3D Visual Effects */
+.perspective-container {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.card-3d-interactive {
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.6s, border-color 0.4s;
+  transform-style: preserve-3d;
+}
+
+.card-3d-interactive:hover {
+  transform: translateY(-8px) rotateX(6deg) rotateY(-6deg) translateZ(15px);
+  box-shadow: 0 25px 50px -12px rgba(156, 39, 176, 0.35), 0 0 30px rgba(233, 30, 99, 0.25);
+  border-color: hsl(var(--primary) / 0.5);
+}
+
+.card-3d-deep {
+  transform: translateZ(35px);
+}
+
+/* Concentric rotating 3D spheres */
+.sphere-axis-x {
+  animation: rotate-axis-x 12s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.sphere-axis-y {
+  animation: rotate-axis-y 18s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.sphere-axis-z {
+  animation: rotate-axis-z 24s linear infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes rotate-axis-x {
+  0% { transform: rotateX(0deg) rotateY(45deg); }
+  100% { transform: rotateX(360deg) rotateY(45deg); }
+}
+
+@keyframes rotate-axis-y {
+  0% { transform: rotateX(45deg) rotateY(0deg); }
+  100% { transform: rotateX(45deg) rotateY(360deg); }
+}
+
+@keyframes rotate-axis-z {
+  0% { transform: rotateZ(0deg) rotateX(15deg); }
+  100% { transform: rotateZ(360deg) rotateX(15deg); }
+}
+
